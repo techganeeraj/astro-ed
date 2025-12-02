@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block header_title %}Journey Initiated Successfully!{% endblock %}
+{% block subtitle %}Your educational profile has been recorded. Here's your path to the future:{% endblock %}
+
+{% block content %}
+<div class="result-container">
+    <div class="result-wrapper">
+        <div class="success-message">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Profile Successfully Created!</h2>
+            <p>Your educational journey has been mapped. Here's your information:</p>
+        </div>
+        
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="avatar">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <h3 data-name>{{ data.name }}</h3>
+                <div class="profile-badge">Future Explorer</div>
+            </div>
+            
+            <div class="profile-details">
+                <div class="detail-section">
+                    <h4><i class="fas fa-id-card"></i> Personal Information</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="label">Full Name:</span>
+                            <span class="value">{{ data.name }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Email:</span>
+                            <span class="value">{{ data.email }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Mobile:</span>
+                            <span class="value">{{ data.mobile }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Date of Birth:</span>
+                            <span class="value" data-dob>{{ data.date_of_birth }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Place of Birth:</span>
+                            <span class="value" data-city>{{ data.birth_city }}, {{ data.birth_country }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-graduation-cap"></i> Academic Information</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="label">Current Class:</span>
+                            <span class="value" data-class>{{ data.current_class }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Last Year's Score:</span>
+                            <span class="value" data-score>{{ data.last_year_score }}%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="score-visualization">
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: {{ data.last_year_score }}%"></div>
+                        </div>
+                        <div class="score-label">Academic Performance</div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-brain"></i> Primary Area of Interest</h4>
+                    <div class="interests-display">
+                        {% if data.areas_of_interest %}
+                            <div class="interest-tag">
+                                <i class="fas fa-star"></i>
+                                <span data-interest>{{ data.areas_of_interest }}</span>
+                            </div>
+                        {% else %}
+                            <p class="no-interests">No specific interest selected</p>
+                        {% endif %}
+                    </div>
+                    
+                    {% if data.other_interest %}
+                    <div class="custom-interests">
+                        <h5><i class="fas fa-lightbulb"></i> Specific Interest Details:</h5>
+                        <p class="custom-interest-text" data-other>{{ data.other_interest }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="next-steps">
+            <h3><i class="fas fa-route"></i> What's Next?</h3>
+            <div class="steps-grid">
+                <div class="step-card clickable" onclick="generateAstrologyReport()">
+                    <div class="step-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4>Astrological Career Analysis</h4>
+                    <p>Get detailed insights based on your birth chart and planetary positions</p>
+                </div>
+                <div class="step-card clickable" onclick="generateAstrologyReport()">
+                    <div class="step-icon">
+                        <i class="fas fa-crystal-ball"></i>
+                    </div>
+                    <h4>Personalized Recommendations</h4>
+                    <p>Discover career fields where you can excel based on astrological guidance</p>
+                </div>
+                <div class="step-card clickable" onclick="generateAstrologyReport()">
+                    <div class="step-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h4>Future Path Guidance</h4>
+                    <p>Learn about areas to focus on and areas to approach with caution</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Astrology Report Modal -->
+        <div id="astrologyModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-stars"></i> Your Astrological Career Report</h2>
+                    <span class="close" onclick="closeModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="loadingSpinner" class="loading-spinner">
+                        <div class="loading-animation">
+                            <div class="cosmic-loader">
+                                <div class="star star1"></div>
+                                <div class="star star2"></div>
+                                <div class="star star3"></div>
+                                <div class="planet"></div>
+                            </div>
+                        </div>
+                        <h3>Consulting the Stars...</h3>
+                        <p>Analyzing your astrological profile for personalized career guidance</p>
+                    </div>
+                    <div id="reportContent" class="report-content" style="display: none;">
+                        <div class="report-actions">
+                            <button class="btn btn-secondary" onclick="generateAstrologyReport()" id="regenerateBtn">
+                                <i class="fas fa-sync-alt"></i>
+                                Generate New Report
+                            </button>
+                        </div>
+                        <div id="reportText"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="/" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i>
+                Create Another Profile
+            </a>
+            <button class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-download"></i>
+                Save Profile
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %} 

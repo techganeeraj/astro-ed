@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-wrapper">
+        <div class="form-header">
+            <h2><i class="fas fa-user-astronaut"></i> Begin Your Journey</h2>
+            <p>Tell us about yourself and let's chart your educational trajectory to the stars!</p>
+        </div>
+        
+        <form action="/submit" method="POST" class="future-form" id="explorerForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mobile"><i class="fas fa-mobile-alt"></i> Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" required placeholder="+1 (555) 123-4567">
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="current_class"><i class="fas fa-graduation-cap"></i> Current Class/Grade</label>
+                    <select id="current_class" name="current_class" required>
+                        <option value="">Select your current class</option>
+                        <option value="9th Grade">9th Grade</option>
+                        <option value="10th Grade">10th Grade</option>
+                        <option value="11th Grade">11th Grade</option>
+                        <option value="12th Grade">12th Grade</option>
+                        <option value="1st Year College">1st Year College</option>
+                        <option value="2nd Year College">2nd Year College</option>
+                        <option value="3rd Year College">3rd Year College</option>
+                        <option value="4th Year College">4th Year College</option>
+                        <option value="Graduate">Graduate</option>
+                        <option value="Post-Graduate">Post-Graduate</option>
+                    </select>
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="last_year_score"><i class="fas fa-chart-line"></i> Last Year's Score (%)</label>
+                    <input type="number" id="last_year_score" name="last_year_score" min="0" max="100" required placeholder="85">
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="areas_of_interest"><i class="fas fa-brain"></i> Primary Area of Interest</label>
+                    <select id="areas_of_interest" name="areas_of_interest" required>
+                        <option value="">Select your primary area of interest</option>
+                        {% for interest in areas_of_interest %}
+                        <option value="{{ interest }}">{{ interest }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group" id="otherInterestGroup" style="display: none;">
+                    <label for="other_interest"><i class="fas fa-edit"></i> Please specify your interest:</label>
+                    <textarea id="other_interest" name="other_interest" rows="3" placeholder="Tell us about your specific interests..."></textarea>
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date_of_birth"><i class="fas fa-calendar-alt"></i> Date of Birth</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth" required>
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="birth_city"><i class="fas fa-map-marker-alt"></i> City of Birth</label>
+                    <input type="text" id="birth_city" name="birth_city" required placeholder="Enter your birth city">
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="birth_country"><i class="fas fa-globe"></i> Country of Birth</label>
+                    <input type="text" id="birth_country" name="birth_country" required placeholder="Enter your birth country">
+                    <div class="input-glow"></div>
+                </div>
+            </div>
+            
+            <div class="submit-container">
+                <button type="submit" class="submit-btn">
+                    <span>Launch My Future</span>
+                    <i class="fas fa-rocket"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %} 
